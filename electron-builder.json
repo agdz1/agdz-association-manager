@@ -1,0 +1,37 @@
+{
+  "appId": "ma.agdz.association.admin",
+  "productName": "Agdz Association Manager",
+  "copyright": "Copyright © 2026 جمعية أكدز لذوي الاحتياجات الخاصة",
+  "directories": {
+    "output": "release",
+    "buildResources": "electron"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "win": {
+    "icon": "electron/icon.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "artifactName": "Agdz-Association-Setup-${version}.exe"
+  },
+  "portable": {
+    "artifactName": "Agdz-Association-Portable-v8.exe"
+  }
+}

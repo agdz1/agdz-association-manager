@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0B1B2B;
+  --color-navy-900: #102A43;
+  --color-navy-800: #1A3A5C;
+  --color-navy-700: #244C75;
+  --color-emerald-brand: #0F766E;
+  --color-emerald-hover: #0B5D56;
+  --color-emerald-soft: #E6F4F1;
+  --color-canvas: #F4F6F9;
+  --color-surface: #FFFFFF;
+  --color-hairline: #DCE3EC;
+  --color-muted: #52606D;
+
+  --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-body: "Tajawal", "Cairo", system-ui, sans-serif;
+  --font-official: "Amiri", "Traditional Arabic", "Cairo", serif;
+  --font-mono-num: "IBM Plex Mono", "Cairo", monospace;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: var(--font-body);
+    color: #102A43;
+    background-color: #F4F6F9;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-official {
+  font-family: var(--font-official);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Official A4 sheet styling for screen preview & PDF capture */
+.a4-sheet,
+.a4-sheet-landscape {
+  direction: rtl;
+  letter-spacing: 0 !important;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.a4-sheet *,
+.a4-sheet-landscape * {
+  letter-spacing: 0 !important;
+}
+
+.a4-sheet {
+  background: #FFFFFF;
+  color: #111827;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 12mm 14mm;
+  box-shadow: 0 2px 14px rgba(16, 42, 67, 0.08);
+  border: 1px solid #DCE3EC;
+  box-sizing: border-box;
+  font-family: var(--font-official);
+  line-height: 1.65;
+}
+
+.a4-sheet.a4-sheet-single {
+  padding: 9mm 13mm;
+  line-height: 1.58;
+}
+
+.a4-sheet-landscape {
+  background: #FFFFFF;
+  color: #111827;
+  width: 297mm;
+  min-height: 210mm;
+  margin: 0 auto;
+  padding: 10mm 11mm;
+  box-shadow: 0 2px 14px rgba(16, 42, 67, 0.08);
+  border: 1px solid #DCE3EC;
+  box-sizing: border-box;
+  font-family: var(--font-official);
+  line-height: 1.6;
+}
+
+.a4-sheet table,
+.a4-sheet-landscape table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.a4-sheet th,
+.a4-sheet td,
+.a4-sheet-landscape th,
+.a4-sheet-landscape td {
+  border: 1px solid #1E293B;
+  line-height: 1.5;
+}
+
+/* Print media engine */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  main,
+  .overflow-x-auto {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+    overflow: visible !important;
+  }
+
+  .a4-sheet {
+    page: portrait_page;
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 4mm 6mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .a4-sheet.a4-sheet-single {
+    padding: 2mm 4mm !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .a4-sheet-landscape {
+    page: landscape_page;
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 3mm 4mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .a4-sheet-landscape:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  tr, .avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+}
+
+.editable-sheet-active {
+  outline: 2px dashed #0F766E;
+  outline-offset: 4px;
+  cursor: text;
+}
+
+.editable-sheet-active:focus {
+  outline: 2px solid #0F766E;
+}
+
+@media print {
+  .editable-sheet-active {
+    outline: none !important;
+  }
+}
+
+@page portrait_page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@page landscape_page {
+  size: A4 landscape;
+  margin: 6mm;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

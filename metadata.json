@@ -1,0 +1,6 @@
+{
+  "name": "جمعية أكدز — نظام التدبير الإداري والتربوي",
+  "description": "تطبيق إداري محلي لإدارة وتنظيم وإصدار الوثائق الإدارية والتربوية والمالية لجمعية أكدز لذوي الاحتياجات الخاصة والمركز السوسيوتربوي بأكدز",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
